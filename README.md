@@ -7,6 +7,7 @@ This project focuses on the design, firmware development, and control of an **Au
 1. **Navigation to Loading Zone:** Starting from the **Start** position, the robot follows a `26 mm` black track on a white arena (`3000 mm × 1500 mm`) and halts upon detecting the perpendicular stop marker (`50 mm × 26 mm`) at the **Loading Zone**.
 2. **Payload Detection & Classification:** A `1 kg` or `2 kg` cargo package is manually placed onto the robot. The onboard sensing system detects the presence of the load and classifies its weight (`1 kg` vs. `2 kg`).
 3. **Path Branching & Delivery:** Based on the measured weight, the robot navigates through a `R500 mm` U-turn, executes a smooth path-branching decision along `R800 mm` curves, and stops accurately at the corresponding destination (**End 1 kg** or **End 2 kg**).
+<img width="529" height="369" alt="image" src="https://github.com/user-attachments/assets/be980e22-f68e-43c4-8b00-f325ccfe2483" />
 
 ### Technical Specifications & Performance Targets
 | Parameter | Specification / Requirement |
