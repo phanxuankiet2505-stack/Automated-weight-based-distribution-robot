@@ -8,7 +8,8 @@ This project focuses on the design, firmware development, and control of an **Au
 2. **Payload Detection & Classification:** A `1 kg` or `2 kg` cargo package is manually placed onto the robot. The onboard sensing system detects the presence of the load and classifies its weight (`1 kg` vs. `2 kg`).
 3. **Path Branching & Delivery:** Based on the measured weight, the robot navigates through a `R500 mm` U-turn, executes a smooth path-branching decision along `R800 mm` curves, and stops accurately at the corresponding destination (**End 1 kg** or **End 2 kg**).
 <p align="center">
-  <img width="600" alt="Arena Layout" src="<img width="529" height="369" alt="image" src="https://github.com/user-attachments/assets/be980e22-f68e-43c4-8b00-f325ccfe2483" />" />
+  <img width="600" alt="Arena Layout" src="<img width="529" height="369" alt="image" src="<img width="550" height="366" alt="image" src="https://github.com/user-attachments/assets/cb5d4cc3-ec52-4102-bd9a-4f2ba7eacf9c" />
+" />" />
   <br>
   <em>Figure 1: Arena layout for the weight-based cargo sorting robot</em>
 </p>
