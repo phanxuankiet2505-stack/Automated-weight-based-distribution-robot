@@ -18,6 +18,6 @@ This project focuses on the design, firmware development, and control of an **Au
 | **Payload Classification** | `1 kg` vs. `2 kg` discrete cargo loads |
 
 ### Hardware & Control Highlights
-* **Microcontroller & Toolchain:** **[STM32F103C8T6 / STM32F4...]**, programmed in **Embedded C** using **STM32CubeMX** and **Keil uVision 5 (MDK-ARM)**.
-* **Sensing & Actuation:** **[5-channel IR Line Sensor Array / TCRT5000]**, **[Load Cell + HX711 / Weight Sensing Mechanism]**, and **[DC Gear Motors with Encoders + L298N/TB6612 Driver]**.
+* **Microcontroller & Toolchain:** **[STM32F103C8T6]**, programmed in **Embedded C** using **STM32CubeMX** and **Keil uVision 5 (MDK-ARM)**.
+* **Sensing & Actuation:** **[7-channel IR Line Sensor Array / TCRT5000]**, **[Load Cell + HX711 / Weight Sensing Mechanism]**, and **[DC Gear Motors with Encoders + TB6612 Driver]**.
 * **Control Algorithm:** Closed-loop **PID line-following control** tuned to maintain `± 3 mm` tracking precision across straight segments (`2000 mm` / `1500 mm`) and curved intersections (`R500` / `R800`), paired with state-machine logic for intersection branching.
