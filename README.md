@@ -45,3 +45,29 @@ This project focuses on the design, firmware development, and control of an **Au
   <br>
   <em>Figure 2: Electrical system schematic diagram</em>
 </p>
+
+---
+
+## 3. Control Algorithm & State Machine
+
+### 1. Closed-Loop PID Line-Tracking Control
+* **Position Error Calculation:** Weighted sensor values from the **7-channel IR array** are mapped to a continuous lateral offset (`error` ranging from `-3` to `+3`), allowing sub-sensor resolution across the `26 mm` black track.
+* **PID Speed Differential:** A discrete **PID controller** computes the steering correction (`u = Kp*e + Ki*∫e + Kd*de/dt`) and adjusts the PWM duty cycles of the left and right DC motors (`Base_Speed ± u`) via **TB6612FNG**, keeping tracking error within **`± 3 mm`** across straight paths and `R500 / R800` curves.
+
+### 2. Operational Finite State Machine (FSM)
+The main firmware loop executes a deterministic state machine to handle the entire cargo-sorting workflow:
+1. **`STATE_FOLLOW_TO_LOAD`:** Follows the main black track at `≥ 0.1 m/s` until all 7 IR sensors simultaneously detect the `50 mm × 26 mm` perpendicular stop marker at the **Loading Zone**.
+2. **`STATE_WEIGH_CARGO`:** Applies active braking to halt the robot, reads and filters raw 24-bit data from the **Load Cell + HX711**, waits for weight stabilization, and classifies the package (`1 kg` vs. `2 kg`).
+3. **`STATE_NAVIGATE_AND_BRANCH`:** Resumes PID line tracking through the `R500 mm` U-turn. Upon approaching the `R800 mm` bifurcation, the controller biases the sensor weighting to follow either the left branch (`1 kg`) or right branch (`2 kg`).
+4. **`STATE_FINAL_STOP`:** Detects the end-of-track marker and stops the robot within the **`± 5 mm`** positional tolerance.
+
+---
+
+## 4. Repository Structure & Build Guide
+
+```text
+├── Core/                 # Application source code (main.c, PID & HX711 drivers, interrupts)
+├── Drivers/              # STM32F1xx HAL and CMSIS hardware abstraction libraries
+├── MDK-ARM/              # Keil uVision 5 project configuration files (*.uvprojx)
+├── *.ioc                 # STM32CubeMX pinout, clock, and peripheral configuration file
+└── README.md             # Project documentation
