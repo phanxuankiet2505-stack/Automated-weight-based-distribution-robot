@@ -81,20 +81,22 @@ The main control loop (`line_state_machine_step()`) governs the cargo delivery s
 
 ### Assembled Hardware & Mechanical Design
 
+### Assembled Hardware & Mechanical Design
+
 <table align="center">
   <tr>
     <th colspan="2" align="center">Overall Robot Prototype</th>
   </tr>
   <tr>
-    <td align="center"><img width="380" alt="Prototype View 1" src="<img width="868" height="514" alt="image" src="https://github.com/user-attachments/assets/c119e97f-975d-4a6f-81cd-169b53160f4a" />
+    <td align="center"><img width="380" alt="Prototype View 1" src="<img width="868" height="514" alt="image" src="https://github.com/user-attachments/assets/896f9e25-0663-4712-a843-b179897f26d0" />
 " /></td>
-    <td align="center"><img width="380" alt="Prototype View 2" src="<img width="938" height="670" alt="image" src="https://github.com/user-attachments/assets/8bf59311-65f9-4b99-8ee7-d4f7ca9a7da6" />
+    <td align="center"><img width="380" alt="Prototype View 2" src="<img width="938" height="670" alt="image" src="https://github.com/user-attachments/assets/5e4c2a4e-4bbc-4c76-8309-5577e2bca1cd" />
 " /></td>
   </tr>
   <tr>
-    <td align="center"><img width="380" alt="Prototype View 3" src="<img width="1008" height="2196" alt="image" src="https://github.com/user-attachments/assets/a6ce5626-a079-4063-a6ca-76974aaf2d1d" />
+    <td align="center"><img width="380" alt="Prototype View 3" src="<img width="1008" height="2196" alt="image" src="https://github.com/user-attachments/assets/8ec0673a-9fec-47f0-90df-c1566614700c" />
 " /></td>
-    <td align="center"><img width="380" alt="Prototype View 4" src="<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/7bb1255a-4314-4c0e-8e6e-fc5aef99bab2" />
+    <td align="center"><img width="380" alt="Prototype View 4" src="<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/a9890956-78ad-4ea9-9a1a-9f765d73ec0a" />
 " /></td>
   </tr>
 </table>
