@@ -99,17 +99,11 @@ The main control loop (`line_state_machine_step()`) governs the cargo delivery s
 #### 1. Test Scenario 1: `1 kg` Payload Delivery (Left Branching)
 * **Operational Sequence:** The robot navigates from Start to the Loading Zone, halts upon detecting the stop marker, classifies the `1 kg` payload via the HX711 load cell, executes the `R500` U-turn, and branches left along the `R800` curve to stop at **End 1 kg** within `± 5 mm`.
 
-<p align="center">
-  <!-- Kéo thả trực tiếp file video chạy tải 1 kg (.mp4) vào dòng này -->
 https://github.com/user-attachments/assets/c60280cf-0b42-4228-b128-41eac774af43
-</p>
 
 ---
 
 #### 2. Test Scenario 2: `2 kg` Payload Delivery (Right Branching)
 * **Operational Sequence:** After halting at the Loading Zone and classifying the `2 kg` payload, the robot navigates the `R500` U-turn and branches right along the `R800` curve to halt accurately at **End 2 kg** within `± 5 mm`.
 
-<p align="center">
-  <!-- Kéo thả trực tiếp file video chạy tải 2 kg (.mp4) vào dòng này -->
 https://github.com/user-attachments/assets/9ba1fda2-eb1f-421c-9851-7c318999cf5b
-</p>
