@@ -25,3 +25,18 @@ This project focuses on the design, firmware development, and control of an **Au
 * **Microcontroller & Toolchain:** **[STM32F103C8T6]**, programmed in **Embedded C** using **STM32CubeMX** and **Keil uVision 5 (MDK-ARM)**.
 * **Sensing & Actuation:** **[7-channel IR Line Sensor Array / TCRT5000]**, **[Load Cell + HX711 / Weight Sensing Mechanism]**, and **[DC Gear Motors with Encoders + TB6612 Driver]**.
 * **Control Algorithm:** Closed-loop **PID line-following control** tuned to maintain `± 3 mm` tracking precision across straight segments (`2000 mm` / `1500 mm`) and curved intersections (`R500` / `R800`), paired with state-machine logic for intersection branching.
+## 2. System Architecture & Hardware Components
+
+### Hardware Bill of Materials (BOM)
+* **Microcontroller:** **[STM32F103C8T6 / STM32F407...]** (ARM Cortex-M3/M4), configured via **STM32CubeMX** and programmed in **Embedded C** (Keil uVision 5).
+* **Line-Tracking Sensor Array:** **[5-Channel / 8-Channel IR Sensor Array (e.g., TCRT5000)]** mounted at the front chassis to detect the `26 mm` black track and `50 × 26 mm` perpendicular stop markers.
+* **Weight Sensing Module:** **[Load Cell (5 kg) + HX711 24-bit ADC / Spring-Loaded Limit Switch Mechanism]** integrated into the cargo platform to detect load placement and classify `1 kg` vs. `2 kg` packages.
+* **Drive System & Actuators:** Two **[DC Gear Motors (with Quadrature Encoders)]** in a differential-drive configuration, driven by a **[L298N / TB6612FNG]** dual H-bridge motor driver.
+* **Power Management:** **[7.4V / 11.1V LiPo Battery]** regulated via **[LM2596 / MP1584 DC-DC Buck Converters]** to provide isolated power rails for the motors and `3.3V / 5V` logic circuits.
+
+### System Block Diagram (Signal & Power Flow)
+<p align="center">
+  <<img width="1303" height="936" alt="image" src="https://github.com/user-attachments/assets/b39b9014-4f35-4a19-856f-075fd945e673" />>
+  <br>
+  <em>Figure 2: Electrical system schematic diagram</em>
+</p>
