@@ -78,9 +78,6 @@ The main control loop (`line_state_machine_step()`) governs the cargo delivery s
 ---
 
 ## 5. Hardware Prototype & Testing Demonstration
-
-### Assembled Hardware & Mechanical Design
-
 ### Assembled Hardware & Mechanical Design
 
 <table align="center">
@@ -98,10 +95,21 @@ The main control loop (`line_state_machine_step()`) governs the cargo delivery s
 </table>
 
 ### Autonomous Sorting & Line-Tracking Demo
-* **Test Scenario 1 (`1 kg` Payload):** Robot halts at the loading zone, detects the `1 kg` load, navigates the `R500` U-turn, and branches left (`R800`) to stop at **End 1 kg** within `± 5 mm`.
-* **Test Scenario 2 (`2 kg` Payload):** Robot classifies the `2 kg` load and branches right (`R800`) to stop accurately at **End 2 kg**.
+
+#### 1. Test Scenario 1: `1 kg` Payload Delivery (Left Branching)
+* **Operational Sequence:** The robot navigates from Start to the Loading Zone, halts upon detecting the stop marker, classifies the `1 kg` payload via the HX711 load cell, executes the `R500` U-turn, and branches left along the `R800` curve to stop at **End 1 kg** within `± 5 mm`.
 
 <p align="center">
-  <!-- Kéo thả trực tiếp file video (.mp4) từ máy tính vào dòng này trên trình chỉnh sửa GitHub -->
-  PASTE_OR_DRAG_AND_DROP_DEMO_VIDEO_HERE
+  <!-- Kéo thả trực tiếp file video chạy tải 1 kg (.mp4) vào dòng này -->
+  PASTE_OR_DRAG_AND_DROP_1KG_VIDEO_HERE
+</p>
+
+---
+
+#### 2. Test Scenario 2: `2 kg` Payload Delivery (Right Branching)
+* **Operational Sequence:** After halting at the Loading Zone and classifying the `2 kg` payload, the robot navigates the `R500` U-turn and branches right along the `R800` curve to halt accurately at **End 2 kg** within `± 5 mm`.
+
+<p align="center">
+  <!-- Kéo thả trực tiếp file video chạy tải 2 kg (.mp4) vào dòng này -->
+  PASTE_OR_DRAG_AND_DROP_2KG_VIDEO_HERE
 </p>
