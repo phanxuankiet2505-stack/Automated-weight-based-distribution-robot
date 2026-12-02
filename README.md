@@ -50,16 +50,18 @@ This project focuses on the design, firmware development, and control of an **Au
 
 ## 3. Control Algorithm & State Machine
 
-### 1. Closed-Loop PID Line-Tracking Control
-* **Position Error Calculation:** Weighted sensor values from the **7-channel IR array** are mapped to a continuous lateral offset (`error` ranging from `-3` to `+3`), allowing sub-sensor resolution across the `26 mm` black track.
-* **PID Speed Differential:** A discrete **PID controller** computes the steering correction (`u = Kp*e + Ki*∫e + Kd*de/dt`) and adjusts the PWM duty cycles of the left and right DC motors (`Base_Speed ± u`) via **TB6612FNG**, keeping tracking error within **`± 3 mm`** across straight paths and `R500 / R800` curves.
+### 1. High-Speed Sensor Acquisition & Dual-Loop PID Control
+* **DMA-Driven Line Position Estimation:** All 7 analog IR sensors (`PA1–PA7`) are continuously sampled via **ADC1 with DMA** and normalized (`0–1000`) using calibrated min/max thresholds. A weighted centroid algorithm (`[-1500, -1000, -500, 0, +500, +1000, +1500]`) computes continuous lateral position error (`error_line`).
+* **Cascaded / Dual PID Architecture:**
+  * **Inner Velocity Loop (PI):** Uses quadrature encoder feedback (`1320 CPR` on `TIM2` & `TIM4`, `80 mm` wheel diameter) to regulate left and right motor speeds (`Kp = 3.0`, `Ki ≈ 18.3–18.5`) with anti-windup clamping and dynamic speed profiling (decelerating from `100 RPM` to `35 RPM` before sharp turns and stop zones).
+  * **Outer Steering Loop (PD):** Runs every `10 ms` (`Kp = 1.5`, `Kd = 0.5`) to apply differential PWM steering corrections (`pwmL + correction`, `pwmR - correction`), maintaining `± 3 mm` line-tracking accuracy.
 
-### 2. Operational Finite State Machine (FSM)
-The main firmware loop executes a deterministic state machine to handle the entire cargo-sorting workflow:
-1. **`STATE_FOLLOW_TO_LOAD`:** Follows the main black track at `≥ 0.1 m/s` until all 7 IR sensors simultaneously detect the `50 mm × 26 mm` perpendicular stop marker at the **Loading Zone**.
-2. **`STATE_WEIGH_CARGO`:** Applies active braking to halt the robot, reads and filters raw 24-bit data from the **Load Cell + HX711**, waits for weight stabilization, and classifies the package (`1 kg` vs. `2 kg`).
-3. **`STATE_NAVIGATE_AND_BRANCH`:** Resumes PID line tracking through the `R500 mm` U-turn. Upon approaching the `R800 mm` bifurcation, the controller biases the sensor weighting to follow either the left branch (`1 kg`) or right branch (`2 kg`).
-4. **`STATE_FINAL_STOP`:** Detects the end-of-track marker and stops the robot within the **`± 5 mm`** positional tolerance.
+### 2. Operational Finite State Machine (5-State FSM)
+The main control loop (`line_state_machine_step()`) governs the cargo delivery sequence across five states:
+1. **`LS_LINE_FOLLOW`:** Tracks the `26 mm` black line with encoder-based velocity profiling until the middle three sensors (`cam_raw[2..4] > 1000`) detect the `50 × 26 mm` stop marker at the **Loading Zone**.
+2. **`LS_STOP_WAIT_WEIGHT`:** Halts both motors and polls the **HX711** load cell every `50 ms`. Once a payload (`> 50 g`) is detected, it waits `1000 ms` for mechanical stabilization, classifies the load (`800–1200 g` $\rightarrow$ `force_left = 1` for **1 kg**; `1700–2500 g` $\rightarrow$ `force_right = 1` for **2 kg**), and resets PID integrators before resuming motion.
+3. **`LS_TURN_LEFT` / `LS_TURN_RIGHT`:** At the `R800 mm` bifurcation marker, executes a timed differential-drive turn (`500 ms` biased PWM) to lock onto the target branch (`1 kg` left vs. `2 kg` right) and resets line PID error.
+4. **`LS_STOP_WAIT_SIGNAL`:** Detects the end-of-track white gap (`all 7 sensors < 300`) after branching and brakes the robot within the `± 5 mm` stopping tolerance.
 
 ---
 
