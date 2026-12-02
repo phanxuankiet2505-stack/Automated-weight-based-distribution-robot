@@ -73,3 +73,23 @@ The main control loop (`line_state_machine_step()`) governs the cargo delivery s
 ├── MDK-ARM/              # Keil uVision 5 project configuration files (*.uvprojx)
 ├── *.ioc                 # STM32CubeMX pinout, clock, and peripheral configuration file
 └── README.md             # Project documentation
+
+---
+
+## 5. Hardware Prototype & Testing Demonstration
+
+### Assembled Hardware & Mechanical Design
+<p align="center">
+  <img width="600" alt="Assembled Line-Following Robot" src="PASTE_YOUR_ROBOT_PHOTO_URL_HERE" />
+  <br>
+  <em>Figure 3: Fully assembled autonomous cargo-sorting AGV prototype (front IR array, STM32 control board, and load cell platform)</em>
+</p>
+
+### Autonomous Sorting & Line-Tracking Demo
+* **Test Scenario 1 (`1 kg` Payload):** Robot halts at the loading zone, detects the `1 kg` load, navigates the `R500` U-turn, and branches left (`R800`) to stop at **End 1 kg** within `± 5 mm`.
+* **Test Scenario 2 (`2 kg` Payload):** Robot classifies the `2 kg` load and branches right (`R800`) to stop accurately at **End 2 kg**.
+
+<p align="center">
+  <!-- Kéo thả trực tiếp file video (.mp4) từ máy tính vào dòng này trên trình chỉnh sửa GitHub -->
+  PASTE_OR_DRAG_AND_DROP_DEMO_VIDEO_HERE
+</p>
