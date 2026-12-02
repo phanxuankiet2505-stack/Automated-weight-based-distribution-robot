@@ -80,11 +80,24 @@ The main control loop (`line_state_machine_step()`) governs the cargo delivery s
 ## 5. Hardware Prototype & Testing Demonstration
 
 ### Assembled Hardware & Mechanical Design
-<p align="center">
-  <img width="600" alt="Assembled Line-Following Robot" src="PASTE_YOUR_ROBOT_PHOTO_URL_HERE" />
-  <br>
-  <em>Figure 3: Fully assembled autonomous cargo-sorting AGV prototype (front IR array, STM32 control board, and load cell platform)</em>
-</p>
+
+<table align="center">
+  <tr>
+    <th colspan="2" align="center">Overall Robot Prototype</th>
+  </tr>
+  <tr>
+    <td align="center"><img width="380" alt="Prototype View 1" src="<img width="868" height="514" alt="image" src="https://github.com/user-attachments/assets/c119e97f-975d-4a6f-81cd-169b53160f4a" />
+" /></td>
+    <td align="center"><img width="380" alt="Prototype View 2" src="<img width="938" height="670" alt="image" src="https://github.com/user-attachments/assets/8bf59311-65f9-4b99-8ee7-d4f7ca9a7da6" />
+" /></td>
+  </tr>
+  <tr>
+    <td align="center"><img width="380" alt="Prototype View 3" src="<img width="1008" height="2196" alt="image" src="https://github.com/user-attachments/assets/a6ce5626-a079-4063-a6ca-76974aaf2d1d" />
+" /></td>
+    <td align="center"><img width="380" alt="Prototype View 4" src="<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/7bb1255a-4314-4c0e-8e6e-fc5aef99bab2" />
+" /></td>
+  </tr>
+</table>
 
 ### Autonomous Sorting & Line-Tracking Demo
 * **Test Scenario 1 (`1 kg` Payload):** Robot halts at the loading zone, detects the `1 kg` load, navigates the `R500` U-turn, and branches left (`R800`) to stop at **End 1 kg** within `± 5 mm`.
