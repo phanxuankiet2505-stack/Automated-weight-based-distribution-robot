@@ -101,7 +101,7 @@ The main control loop (`line_state_machine_step()`) governs the cargo delivery s
 
 <p align="center">
   <!-- Kéo thả trực tiếp file video chạy tải 1 kg (.mp4) vào dòng này -->
-  PASTE_OR_DRAG_AND_DROP_1KG_VIDEO_HERE
+https://github.com/user-attachments/assets/c60280cf-0b42-4228-b128-41eac774af43
 </p>
 
 ---
@@ -111,5 +111,5 @@ The main control loop (`line_state_machine_step()`) governs the cargo delivery s
 
 <p align="center">
   <!-- Kéo thả trực tiếp file video chạy tải 2 kg (.mp4) vào dòng này -->
-  PASTE_OR_DRAG_AND_DROP_2KG_VIDEO_HERE
+https://github.com/user-attachments/assets/9ba1fda2-eb1f-421c-9851-7c318999cf5b
 </p>
