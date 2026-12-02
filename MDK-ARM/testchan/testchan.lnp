@@ -1,0 +1,28 @@
+--cpu Cortex-M3
+"testchan\startup_stm32f103xb.o"
+"testchan\abc.o"
+"testchan\hx711.o"
+"testchan\main.o"
+"testchan\stm32f1xx_it.o"
+"testchan\stm32f1xx_hal_msp.o"
+"testchan\stm32f1xx_hal_gpio_ex.o"
+"testchan\stm32f1xx_hal_adc.o"
+"testchan\stm32f1xx_hal_adc_ex.o"
+"testchan\stm32f1xx_hal.o"
+"testchan\stm32f1xx_hal_rcc.o"
+"testchan\stm32f1xx_hal_rcc_ex.o"
+"testchan\stm32f1xx_hal_gpio.o"
+"testchan\stm32f1xx_hal_dma.o"
+"testchan\stm32f1xx_hal_cortex.o"
+"testchan\stm32f1xx_hal_pwr.o"
+"testchan\stm32f1xx_hal_flash.o"
+"testchan\stm32f1xx_hal_flash_ex.o"
+"testchan\stm32f1xx_hal_exti.o"
+"testchan\stm32f1xx_hal_tim.o"
+"testchan\stm32f1xx_hal_tim_ex.o"
+"testchan\stm32f1xx_hal_uart.o"
+"testchan\system_stm32f1xx.o"
+--strict --scatter "testchan\testchan.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "testchan.map" -o testchan\testchan.axf
