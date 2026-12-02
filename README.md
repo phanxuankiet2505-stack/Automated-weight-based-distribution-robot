@@ -73,6 +73,7 @@ The main control loop (`line_state_machine_step()`) governs the cargo delivery s
 ├── MDK-ARM/              # Keil uVision 5 project configuration files (*.uvprojx)
 ├── *.ioc                 # STM32CubeMX pinout, clock, and peripheral configuration file
 └── README.md             # Project documentation
+```
 
 ---
 
