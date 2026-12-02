@@ -36,7 +36,7 @@ This project focuses on the design, firmware development, and control of an **Au
 
 ### System Block Diagram (Signal & Power Flow)
 <p align="center">
-  <<img width="1303" height="936" alt="image" src="https://github.com/user-attachments/assets/b39b9014-4f35-4a19-856f-075fd945e673" />>
+  <<img width="1303" height="936" alt="image" src="https://github.com/user-attachments/assets/b39b9014-4f35-4a19-856f-075fd945e673" />
   <br>
   <em>Figure 2: Electrical system schematic diagram</em>
 </p>
